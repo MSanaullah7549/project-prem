@@ -4,7 +4,7 @@ console.log(children.forEach);
 
 //convert children to an array
 let children_array = [];
-for(let i = 0; i < children.length; i++){
+for (let i = 0; i < children.length; i++) {
     children_array.push(children[i]);
 }
 console.log(children_array);
@@ -34,20 +34,20 @@ const sortStatus = {
 const sort = (items, option, type) => {
     items.sort((item1, item2) => {
         let value1, value2;
-        if(type === 'name'){
+        if (type === 'name') {
             value1 = item1.name.toUpperCase();
             value2 = item2.name.toUpperCase();
-        }else if(type === 'size'){
+        } else if (type === 'size') {
             value1 = item1.size;
             value2 = item2.size;
-        }else{
+        } else {
             value1 = item1.time;
             value2 = item2.time;
         }
-        if(value1 < value2){
+        if (value1 < value2) {
             return -1;
         }
-        if(value1 > value2){
+        if (value1 > value2) {
             return 1;
         }
         //equal values
@@ -55,7 +55,7 @@ const sort = (items, option, type) => {
     });
 
     //reverse the array if the option is down
-    if(option === 'down'){
+    if (option === 'down') {
         items.reverse();
     }
 };
@@ -68,19 +68,18 @@ const fill_table_body = items => {
 };
 
 //event listeners
-document.getElementById('table_head_row').addEventListener('click', event =>{
-    if(event.target){
-        //clear icons
-        $('ion-icon').remove();
+document.getElementById('table_head_row').addEventListener('click', event => {
+    if (event.target) {
+        //clear icon
+        $('ion-icon').remove()
 
-        if(['none', 'down'].includes(sortStatus[event.target.id])){
+        if (['none', 'down'].includes(sortStatus[event.target.id])) {
             //sort in ascending order
             sort(items, 'up', event.target.id);
             sortStatus[event.target.id] = 'up';
             //add icon
             event.target.innerHTML += ' <ion-icon name="arrow-dropup-circle"></ion-icon>';
-        }
-        else if(sortStatus[event.target.id] === 'up'){
+        } else if (sortStatus[event.target.id] === 'up') {
             //sort in descending order
             sort(items, 'down', event.target.id);
             sortStatus[event.target.id] = 'down';
@@ -90,4 +89,3 @@ document.getElementById('table_head_row').addEventListener('click', event =>{
         fill_table_body(items);
     }
 });
-
